@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Mahsulotni o'chirish{% endblock %}
+{% block content %}
+<div class="row justify-content-center" style="margin-top: 5%;">
+    <div class="col-md-5">
+        <div class="glass-card p-4 p-md-5 text-center border-danger border-opacity-20 shadow-lg">
+            <div class="display-5 text-danger mb-3">⚠️</div>
+            <h3 class="text-danger fw-bold mb-3">mahsulotni ochirish</h3>
+            <p class="text-secondary">
+                Rostdan ham <strong class="text-white">"{{ mahsulot.nomi }}"</strong> mahsulotini tizimdan butunlay ochirmoqchimisz oga?
+            </p>
+            
+            <form method="post" class="d-flex gap-3 mt-5">
+                {% csrf_token %}
+                <a href="{% url 'royxat' %}" class="btn btn-outline-secondary w-50 py-2.5 rounded-4 fw-semibold border-opacity-20">Yo'q</a>
+                <button type="submit" class="btn btn-danger w-50 py-2.5 rounded-4 fw-semibold" style="background: linear-gradient(135deg, #ef4444 0%, #991b1b 100%); border: none;">Ha, o'chirilsin</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

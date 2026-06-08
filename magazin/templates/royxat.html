@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+{% block title %}dashboard mahsulotlar{% endblock %}
+{% block content %}
+<style>
+    .custom-table th {
+        background: rgba(15, 23, 42, 0.8) !important;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.05em;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+    }
+    .custom-table td {
+        background: transparent !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 18px 12px;
+    }
+    .custom-table tr:hover td {
+        background: rgba(255, 255, 255, 0.02) !important;
+    }
+    .badge-trend-success {
+        background: rgba(34, 197, 94, 0.1);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+    .badge-trend-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+    .button {
+        position: relative;
+        width: 150px;
+        height: 45px;
+        background-color: #0b0f19;
+        display: flex;
+        align-items: center;
+        color: white;
+        flex-direction: column;
+        justify-content: center;
+        border: none;
+        padding: 12px;
+        gap: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .button::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        left: -4px;
+        top: -1px;
+        margin: auto;
+        width: 158px;
+        height: 53px;
+        border-radius: 10px;
+        background: linear-gradient(-45deg, #e81cff 0%, #40c9ff 100% );
+        z-index: -10;
+        pointer-events: none;
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .button::after {
+        content: "";
+        z-index: -1;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(-45deg, #fc00ff 0%, #00dbde 100% );
+        transform: translate3d(0, 0, 0) scale(0.95);
+        filter: blur(20px);
+    }
+    .button:hover::after {
+        filter: blur(30px);
+    }
+
+    .button:hover::before {
+        transform: rotate(-180deg);
+    }
+
+    .button:active::before {
+        scale: 0.7;
+    }
+    .Btn-jelly {
+        position: relative;
+        width: 110px;
+        height: 42px;
+        border-radius: 45px;
+        border: none;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none !important;
+        transition: transform 0.1s;
+    }
+    .Btn-jelly::before {
+        width: 70%;
+        height: 2px;
+        position: absolute;
+        background-color: rgba(250, 250, 250, 0.678);
+        content: "";
+        filter: blur(1px);
+        top: 6px;
+        border-radius: 50%;
+    }
+    .Btn-jelly::after {
+        width: 70%;
+        height: 2px;
+        position: absolute;
+        background-color: rgba(250, 250, 250, 0.137);
+        content: "";
+        filter: blur(1px);
+        bottom: 6px;
+        border-radius: 50%;
+    }
+    .Btn-jelly:hover {
+        animation: jello-horizontal 0.9s both;
+        color: white;
+    }
+
+    .btn-jelly-edit {
+        background-color: rgb(151, 95, 255);
+        box-shadow: 0px 8px 10px rgb(210, 187, 253) inset,
+                    0px 4px 8px rgba(5, 5, 5, 0.212),
+                    0px -8px 10px rgb(124, 54, 255) inset;
+    }
+    .btn-jelly-delete {
+        background-color: rgb(225, 29, 72);
+        box-shadow: 0px 8px 10px rgb(247, 164, 182) inset,
+                    0px 4px 8px rgba(5, 5, 5, 0.212),
+                    0px -8px 10px rgb(159, 18, 57) inset;
+    }
+    @keyframes jello-horizontal {
+        0% { transform: scale3d(1, 1, 1); }
+        30% { transform: scale3d(1.25, 0.75, 1); }
+        40% { transform: scale3d(0.75, 1.25, 1); }
+        50% { transform: scale3d(1.15, 0.85, 1); }
+        65% { transform: scale3d(0.95, 1.05, 1); }
+        75% { transform: scale3d(1.05, 0.95, 1); }
+        100% { transform: scale3d(1, 1, 1); }
+    }
+</style>
+<div class="glass-card p-4 p-md-5">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-5">
+        <div>
+            <h1 class="fw-bold m-0 tracking-tight" style="background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                mahsulotlar boshqaruvi
+            </h1>
+            <p class="text-secondary small m-0 mt-1">tzmdagi barcha molumotlar real vaqt rejimida</p>
+        </div>
+        <a href="{% url 'qoshish' %}" class="button" style="text-decoration: none;">
+            yangi mahsulot
+        </a>
+    </div>
+
+    <div class="table-responsive rounded-4 overflow-hidden border border-white border-opacity-5">
+        <table class="table custom-table align-middle m-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Nomi</th>
+                    <th>kategoriya</th>
+                    <th>narxi</th>
+                    <th>soni</th>
+                    <th>holati</th>
+                    <th class="text-center pe-4">amallar</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in mahsulotlar %}
+                <tr>
+                    <td class="ps-4 fw-semibold text-white fs-5">{{ m.nomi }}</td>
+                    <td>
+                        <span class="badge bg-dark text-light border border-secondary border-opacity-20 px-2.5 py-1.5 rounded-3">
+                            {{ m.get_kategoriya_display }}
+                        </span>
+                    </td>
+                    <td class="text-info fw-bold fs-6">{{ m.narx }} UZS</td>
+                    <td class="text-warning fw-medium">{{ m.soni }} ta</td>
+                    <td>
+                        {% if m.faol %}
+                            <span class="badge badge-trend-success px-2.5 py-1.5 rounded-3">faol</span>
+                        {% else %}
+                            <span class="badge badge-trend-danger px-2.5 py-1.5 rounded-3">nofaol</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center pe-4">
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="{% url 'tahrirlash' m.pk %}" class="Btn-jelly btn-jelly-edit">
+                                Tahrir
+                            </a>
+                            <a href="{% url 'ochirish' m.pk %}" class="Btn-jelly btn-jelly-delete">
+                                ochirish
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-5 fs-6">
+                        hozircha hch qanday mahsulot  yoq
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

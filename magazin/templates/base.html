@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-color: #f1f5f9;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(17, 24, 39, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #38bdf8;
+            --neon-purple: #818cf8;
+            --input-bg: rgba(15, 23, 42, 0.6);
+            --ambient-1: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0,0,0,0) 70%);
+            --ambient-2: radial-gradient(circle, rgba(129, 140, 248, 0.12) 0%, rgba(0,0,0,0) 70%);
+            --table-header-bg: rgba(15, 23, 42, 0.8);
+            --table-row-hover: rgba(255, 255, 255, 0.02);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        [data-theme="light"] {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --text-muted: #475569;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(15, 23, 42, 0.08);
+            --neon-blue: #0284c7;
+            --neon-purple: #4f46e5;
+            --input-bg: rgba(226, 232, 240, 0.6);
+            --ambient-1: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(0,0,0,0) 70%);
+            --ambient-2: radial-gradient(circle, rgba(129, 140, 248, 0.2) 0%, rgba(0,0,0,0) 70%);
+            --table-header-bg: rgba(226, 232, 240, 0.9);
+            --table-row-hover: rgba(15, 23, 42, 0.03);
+            --shadow-color: rgba(15, 23, 42, 0.08);
+        }
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: var(--text-color);
+            position: relative;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+        .ambient-glow-1 {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: var(--ambient-1);
+            z-index: -1;
+            filter: blur(80px);
+            transition: background 0.4s ease;
+        }
+        .ambient-glow-2 {
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: var(--ambient-2);
+            z-index: -1;
+            filter: blur(100px);
+            transition: background 0.4s ease;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px var(--shadow-color);
+            transition: background 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+        }    
+        .form-control, .form-select {
+            background: var(--input-bg) !important;
+            border: 1px solid var(--glass-border) !important;
+            color: var(--text-color) !important;
+            border-radius: 14px;
+            padding: 12px 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--neon-blue) !important;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15) !important;
+            transform: translateY(-1px);
+        }
+        .btn-modern-primary {
+            background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+            border: none;
+            color: white;
+            border-radius: 14px;
+            padding: 12px 24px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-modern-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.4);
+            color: white;
+        }
+        .theme-switcher-container {
+            position: absolute;
+            top: 25px;
+            right: 40px;
+            z-index: 1000;
+        }
+        .switch {
+            font-size: 14px; 
+            position: relative;
+            display: inline-block;
+            width: 5em;
+            height: 2.5em;
+            user-select: none;
+        }
+        .switch .cb {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle {
+            position: absolute;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+            background-color: #373737;
+            border-radius: 0.1em;
+            transition: 0.4s;
+            text-transform: uppercase;
+            font-weight: 700;
+            overflow: hidden;
+            box-shadow: -0.3em 0 0 0 #373737, -0.3em 0.3em 0 0 #373737, 0.3em 0 0 0 #373737, 0.3em 0.3em 0 0 #373737, 0 0.3em 0 0 #373737;
+        }
+        .toggle > .left {
+            position: absolute;
+            display: flex;
+            width: 50%;
+            height: 88%;
+            background-color: #f3f3f3;
+            color: #373737;
+            left: 0;
+            bottom: 0;
+            align-items: center;
+            justify-content: center;
+            transform-origin: right;
+            transform: rotateX(10deg);
+            transform-style: preserve-3d;
+            transition: all 150ms;
+        }
+        .left::before {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(206, 206, 206);
+            transform-origin: center left;
+            transform: rotateY(90deg);
+        }
+        .left::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(112, 112, 112);
+            transform-origin: center bottom;
+            transform: rotateX(90deg);
+        }
+        .toggle > .right {
+            position: absolute;
+            display: flex;
+            width: 50%;
+            height: 88%;
+            background-color: #f3f3f3;
+            color: rgb(206, 206, 206);
+            right: 1px;
+            bottom: 0;
+            align-items: center;
+            justify-content: center;
+            transform-origin: left;
+            transform: rotateX(10deg) rotateY(-45deg);
+            transform-style: preserve-3d;
+            transition: all 150ms;
+        }
+        .right::before {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(206, 206, 206);
+            transform-origin: center right;
+            transform: rotateY(-90deg);
+        }
+        .right::after {
+            position: absolute;
+            content: "";
+            width: 100%;
+            height: 100%;
+            background-color: rgb(112, 112, 112);
+            transform-origin: center bottom;
+            transform: rotateX(90deg);
+        }
+        .switch input:checked + .toggle > .left {
+            transform: rotateX(10deg) rotateY(45deg);
+            color: rgb(206, 206, 206);
+        }
+        .switch input:checked + .toggle > .right {
+            transform: rotateX(10deg) rotateY(0deg);
+            color: #487bdb;
+        }
+        [data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] h3, [data-theme="light"] h4, [data-theme="light"] .text-white, [data-theme="light"] th {
+            color: var(--text-color) !important;
+        }
+        [data-theme="light"] p, [data-theme="light"] .text-white-50 {
+            color: var(--text-muted) !important;
+        }
+    </style>
+</head>
+<body class="py-5">
+    <div class="theme-switcher-container">
+        <label class="switch">
+            <input class="cb" type="checkbox" id="themeToggleCheckbox" />
+            <span class="toggle">
+                <span class="left">off</span>
+                <span class="right">on</span>
+            </span>
+        </label>
+    </div>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <script>
+        const themeCheckbox = document.getElementById('themeToggleCheckbox');
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            themeCheckbox.checked = true; 
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeCheckbox.checked = false; 
+        }
+        themeCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
